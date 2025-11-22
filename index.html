@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đèn Kéo Quân Trung Thu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            overflow: hidden;
+        }
+
+        /* --- Cấu trúc 3D Container --- */
+        .lantern-container {
+            width: 300px;
+            height: 300px;
+            perspective: 1000px; /* Độ sâu cho hiệu ứng 3D */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Đèn Kéo Quân (Cube) --- */
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d; /* Cho phép các mặt con có hiệu ứng 3D */
+            animation: rotateLantern 15s infinite linear; /* Hiệu ứng quay tự động */
+        }
+
+        /* Tạm dừng hiệu ứng quay khi rê chuột vào */
+        .carousel.paused {
+            animation-play-state: paused;
+        }
+
+        /* --- Các mặt của Đèn --- */
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid #ffaa00; /* Viền màu trung thu */
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            transition: transform 0.5s ease;
+        }
+
+        .face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Vị trí và góc quay của 6 mặt (Hexagonal Prism) --- */
+        /* Góc quay mỗi mặt là 360deg / 6 = 60deg */
+        /* TranslateZ: Khoảng cách từ trung tâm ra mặt (được tính toán để khớp với hình lục giác) */
+        
+        .face-1 {
+            transform: rotateY(0deg) translateZ(173.2px); /* 200px / (2 * tan(30deg)) ≈ 173.2px */
+        }
+        .face-2 {
+            transform: rotateY(60deg) translateZ(173.2px);
+        }
+        .face-3 {
+            transform: rotateY(120deg) translateZ(173.2px);
+        }
+        .face-4 {
+            transform: rotateY(180deg) translateZ(173.2px);
+        }
+        .face-5 {
+            transform: rotateY(240deg) translateZ(173.2px);
+        }
+        .face-6 {
+            transform: rotateY(300deg) translateZ(173.2px);
+        }
+
+        /* --- Hiệu ứng Quay (Rotation Keyframes) --- */
+        @keyframes rotateLantern {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        /* --- Ảnh Placeholder --- */
+        .placeholder-image {
+            background-color: #f0f8ff;
+            color: #4a5568;
+            font-size: 14px;
+            text-align: center;
+            padding: 10px;
+            border: 1px dashed #cbd5e0;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <h1 class="text-3xl font-bold text-yellow-600 mb-8">Đèn Kéo Quân Trung Thu</h1>
+    <p class="text-gray-600 mb-12">Rê chuột vào đèn để dừng lại, rê chuột ra để đèn quay tiếp.</p>
+
+    <div class="lantern-container">
+        <div id="carousel" class="carousel">
+            
+            <!-- Mặt 1: Ảnh Chân dung Cá nhân (Giả định bạn đã có avatar.jpg) -->
+            <div class="face face-1">
+                <!-- Chú ý: Bạn cần thêm ảnh avatar.jpg vào thư mục images/ và push lên GitHub -->
+                <img src="images/avatar.jpg" onerror="this.outerHTML='<div class=\'placeholder-image\'>Trương Vân Hùng</div>'" alt="Ảnh Chân dung Cá nhân">
+            </div>
+
+            <!-- Mặt 2: Hình ảnh Trung thu -->
+            <div class="face face-2">
+                <img src="https://placehold.co/200x200/F97316/FFFFFF?text=Lồng+Đèn" onerror="this.outerHTML='<div class=\'placeholder-image\'>Lồng Đèn (Mặt 2)</div>'" alt="Lồng Đèn Trung thu">
+            </div>
+
+            <!-- Mặt 3: Hình ảnh Thỏ Ngọc -->
+            <div class="face face-3">
+                <img src="https://placehold.co/200x200/94A3B8/FFFFFF?text=Thỏ+Ngọc" onerror="this.outerHTML='<div class=\'placeholder-image\'>Thỏ Ngọc (Mặt 3)</div>'" alt="Thỏ Ngọc">
+            </div>
+
+            <!-- Mặt 4: Hình ảnh Chị Hằng -->
+            <div class="face face-4">
+                <img src="https://placehold.co/200x200/1D4ED8/FFFFFF?text=Chị+Hằng" onerror="this.outerHTML='<div class=\'placeholder-image\'>Chị Hằng (Mặt 4)</div>'" alt="Chị Hằng">
+            </div>
+
+            <!-- Mặt 5: Hình ảnh Bánh Trung thu -->
+            <div class="face face-5">
+                <img src="https://placehold.co/200x200/DC2626/FFFFFF?text=Bánh+Trung+Thu" onerror="this.outerHTML='<div class=\'placeholder-image\'>Bánh Trung Thu (Mặt 5)</div>'" alt="Bánh Trung Thu">
+            </div>
+
+            <!-- Mặt 6: Hình ảnh Múa Lân -->
+            <div class="face face-6">
+                <img src="https://placehold.co/200x200/059669/FFFFFF?text=Múa+Lân" onerror="this.outerHTML='<div class=\'placeholder-image\'>Múa Lân (Mặt 6)</div>'" alt="Múa Lân">
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('carousel');
+            
+            if (carousel) {
+                // Thêm sự kiện rê chuột vào để dừng quay
+                carousel.addEventListener('mouseover', () => {
+                    carousel.classList.add('paused');
+                    console.log('Đèn kéo quân đã dừng lại.');
+                });
+
+                // Thêm sự kiện rê chuột ra để quay tiếp
+                carousel.addEventListener('mouseout', () => {
+                    carousel.classList.remove('paused');
+                    console.log('Đèn kéo quân tiếp tục quay.');
+                });
+            } else {
+                console.error('Không tìm thấy phần tử carousel.');
+            }
+        });
+    </script>
+</body>
+</html>
